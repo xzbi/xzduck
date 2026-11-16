@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 360
     env:
       TS_GP: ${{ secrets.TS_GP }}
+      EM_BG: ${{ secrets.EM_BG }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
