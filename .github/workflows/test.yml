@@ -47,8 +47,3 @@ jobs:
       - name: duck Build
         working-directory: ./tools
         run: ./main.ps1 build
-
-      - name: duck clean
-        if: always()
-        working-directory: ./tools
-        run: python main.py clean
