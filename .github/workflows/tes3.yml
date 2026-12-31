@@ -18,7 +18,6 @@ jobs:
           hostname: xcode
           tags: tag:ci
           args: --ssh
-          # log-mode: quiet
 
       - name: Wait
         run: |
