@@ -1,4 +1,4 @@
-name: xcode
+name: Xtest
 
 on: workflow_dispatch
 
@@ -11,6 +11,8 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 360
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
       - name: Tailscale
         uses: tailscale/github-action@v4
         with:
@@ -21,6 +23,4 @@ jobs:
 
       - name: Wait
         run: |
-          while true; do
-            sleep 300
-          done
+          while true; do echo "alive $(date)"; sleep 300; done
