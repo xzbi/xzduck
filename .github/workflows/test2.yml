@@ -1,0 +1,26 @@
+name: armlinux
+
+on: workflow_dispatch
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-core:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    steps:
+      - name: Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+          hostname: duck2-arm
+          tags: tag:ci
+          args: --ssh
+
+      - name: Wait
+        run: |
+          while true; do
+            sleep 300
+          done
