@@ -17,8 +17,8 @@ jobs:
           authkey: ${{ secrets.TS_AUTHKEY }}
           hostname: xcode
           tags: tag:ci
-          log-mode: quiet
           args: --ssh
+          # log-mode: quiet
 
       - name: Wait
         run: |
