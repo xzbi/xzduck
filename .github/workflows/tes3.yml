@@ -1,0 +1,30 @@
+name: xcode
+
+on: workflow_dispatch
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-core:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+          hostname: xcode
+          tags: tag:ci
+          log-mode: quiet
+          args: --ssh
+
+      - name: Wait
+        run: |
+          while true; do
+            sleep 300
+          done
