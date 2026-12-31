@@ -3,7 +3,6 @@ name: Xtest
 on: workflow_dispatch
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
@@ -13,14 +12,45 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Tailscale
-        uses: tailscale/github-action@v4
-        with:
-          authkey: ${{ secrets.TS_AUTHKEY }}
-          hostname: xcode
-          tags: tag:ci
-          args: --ssh
 
-      - name: Wait
+      - name: Tailscale (manual)
+        env:
+          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
         run: |
-          while true; do echo "alive $(date)"; sleep 300; done
+          brew install tailscale
+          sudo mkdir -p /var/lib/tailscale
+          nohup sudo $(brew --prefix)/bin/tailscaled \
+            --state=/var/lib/tailscale/tailscaled.state \
+            > /tmp/tailscaled.log 2>&1 &
+          for i in $(seq 1 30); do
+            $(brew --prefix)/bin/tailscale status >/dev/null 2>&1 && break
+            sleep 2
+          done
+          sudo $(brew --prefix)/bin/tailscale up \
+            --authkey="$TS_AUTHKEY" \
+            --hostname=xcode \
+            --advertise-tags=tag:ci \
+            --ssh \
+            --accept-dns=false
+          $(brew --prefix)/bin/tailscale status
+
+      - name: Wait (watchdog)
+        env:
+          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+        run: |
+          TS=$(brew --prefix)/bin/tailscale
+          TSD=$(brew --prefix)/bin/tailscaled
+          while true; do
+            if ! $TS status >/dev/null 2>&1; then
+              echo "tailscale down, restarting $(date)"
+              sudo pkill tailscaled || true
+              sleep 2
+              nohup sudo $TSD --state=/var/lib/tailscale/tailscaled.state \
+                >> /tmp/tailscaled.log 2>&1 &
+              sleep 5
+              sudo $TS up --authkey="$TS_AUTHKEY" --hostname=xcode \
+                --advertise-tags=tag:ci --ssh --accept-dns=false || true
+            fi
+            echo "alive $(date)"
+            sleep 60
+          done
