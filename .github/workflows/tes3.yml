@@ -11,9 +11,6 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 360
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
       - name: Tailscale
         uses: tailscale/github-action@v4
         with:
