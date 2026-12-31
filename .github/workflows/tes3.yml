@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build-core:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 360
     steps:
       - name: Tailscale
