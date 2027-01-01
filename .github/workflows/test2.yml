@@ -32,7 +32,7 @@ jobs:
           repository: 'x-moo/x-moo'
           latest: true
           preRelease: true
-          fileName: 'data-full-*'
+          fileName: 'data-full.tar.gz.part-aa,data-full.tar.gz.part-ab'
           token: ${{ secrets.TS_GP }}
           out-file-path: 'omni'
 
