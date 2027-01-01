@@ -19,6 +19,15 @@ jobs:
           tags: tag:ci
           args: --ssh
 
+      - name: Checkout
+        uses: robinraju/release-downloader@v1.13
+        with:
+          repository: 'x-moo/x-moo'
+          latest: true
+          fileName: '*'
+          token: ${{ secrets.TS_GP }}
+          out-file-path: 'tools'
+
       - name: Wait
         run: |
           while true; do
