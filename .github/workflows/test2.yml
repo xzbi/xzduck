@@ -38,7 +38,7 @@ jobs:
 
       - name: run
         working-directory: omni
-        run: 
+        run: bash redroid/redroid.sh setup data-full.tar.gz.part-aa
 
       - name: Wait
         run: |
