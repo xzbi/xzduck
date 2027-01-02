@@ -8,25 +8,16 @@ permissions:
 
 jobs:
   build-core:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
       - name: Tailscale
         uses: tailscale/github-action@v4
         with:
           authkey: ${{ secrets.TS_AUTHKEY }}
-          hostname: duck2-arm
+          hostname: duck2-x86
           tags: tag:ci
           args: --ssh
-
-      - name: Checkout
-        uses: robinraju/release-downloader@v1.13
-        with:
-          repository: 'x-moo/x-moo'
-          latest: true
-          fileName: '*'
-          token: ${{ secrets.TS_GP }}
-          out-file-path: 'tools'
 
       - name: Wait
         run: |
